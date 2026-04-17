@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"main","id":1}];
+var items = [{"id":1,"group":1,"content":"features\/ActualizacionId[1.1:21]","start":1776443521299,"end":1776443522811,"title":"features\/ActualizacionId[1.1:21] 11:32:01.299-11:32:02.811 Actualizar usuario válido"},{"id":2,"group":1,"content":"features\/ActualizacionId[2.1:39]","start":1776443522829,"end":1776443524755,"title":"features\/ActualizacionId[2.1:39] 11:32:02.829-11:32:04.755 Actualizar usuario con correo existente"},{"id":3,"group":1,"content":"features\/BusquedaID[1:7]","start":1776443525265,"end":1776443526407,"title":"features\/BusquedaID[1:7] 11:32:05.265-11:32:06.407 Buscar usuario por ID"},{"id":4,"group":1,"content":"features\/BusquedaID[2:19]","start":1776443526443,"end":1776443526995,"title":"features\/BusquedaID[2:19] 11:32:06.443-11:32:06.995 Buscar usuario inexistente"},{"id":5,"group":1,"content":"features\/Eliminar[1.1:21]","start":1776443527420,"end":1776443529344,"title":"features\/Eliminar[1.1:21] 11:32:07.420-11:32:09.344 Eliminar usuario válido"},{"id":6,"group":1,"content":"features\/Eliminar[2:24]","start":1776443529361,"end":1776443529790,"title":"features\/Eliminar[2:24] 11:32:09.361-11:32:09.790 Eliminar usuario con carrito"},{"id":7,"group":1,"content":"features\/Listar[1:7]","start":1776443529919,"end":1776443530467,"title":"features\/Listar[1:7] 11:32:09.919-11:32:10.467 Obtener listado de usuarios"},{"id":8,"group":1,"content":"features\/Registro[1.1:16]","start":1776443530490,"end":1776443531024,"title":"features\/Registro[1.1:16] 11:32:10.490-11:32:11.024 Registrar usuario válido"},{"id":9,"group":1,"content":"features\/Registro[2.1:27]","start":1776443531029,"end":1776443531464,"title":"features\/Registro[2.1:27] 11:32:11.029-11:32:11.464 Registrar usuario duplicado"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
